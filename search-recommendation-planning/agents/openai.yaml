@@ -1,0 +1,7 @@
+interface:
+  display_name: "搜推三年规划"
+  short_description: "融合行业趋势、内部实践与量化路线，形成可决策的搜推规划"
+  default_prompt: "使用 $search-recommendation-planning，基于行业趋势和内部项目证据形成一份搜推三年规划。"
+
+policy:
+  allow_implicit_invocation: true
