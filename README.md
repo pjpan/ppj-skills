@@ -310,3 +310,62 @@ ln -s "$PWD/ppj-skills/open-source/anatomy" ~/.agents/skills/anatomy
 ## License
 
 五个个人维护的 Skill 暂未附带许可证；七个上游 Skill 的许可证见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
+
+<!-- PPJ-WORKFLOWS-V1 -->
+
+## Workflow Orchestration V1.0
+
+The repository includes a portable orchestration layer
+for Claude Code, ZCode, WorkBuddy and Codex.
+
+### Professional Workflows
+
+| Workflow | Purpose |
+|---|---|
+| workflow-router | Automatic task routing |
+| llm-training-workflow | LLM post-training experiments |
+| inference-debug-workflow | vLLM and CUDA debugging |
+| agent-development-workflow | Agent-driven development |
+| system-architecture-workflow | System architecture |
+| algorithm-evaluation-workflow | Benchmark and evaluation |
+| technology-strategy-workflow | Technical strategy |
+| skill-evolution-workflow | Skill creation and evolution |
+
+### Installation
+
+```bash
+bash scripts/install.sh
+python3 scripts/install-instructions.py
+```
+
+### Update
+
+```bash
+bash scripts/install.sh --update
+```
+
+### Validation
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+### Architecture
+
+User Task -> Workflow Router -> Professional Workflow
+-> Atomic Skills -> Agent Runtime -> Verification
+
+Workflows use standard SKILL.md instructions and do not
+require a vendor-specific SDK.
+
+The workflows.json manifest provides machine-readable
+stage definitions for future DAG executor integration.
+
+V1.0 is Agent-interpreted orchestration, not a deterministic
+workflow execution engine.
+
+Missing Skills and unsupported runtime capabilities must
+be reported explicitly. Installation verification checks
+filesystem links; runtime behavior requires separate tests.
+
+<!-- PPJ-WORKFLOWS-V1-END -->
