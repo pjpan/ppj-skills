@@ -2,7 +2,7 @@
 
 个人维护的 [Agent Skills](https://code.claude.com/docs/en/skills) 集合。每个 skill 是一个独立的目录，遵循 `SKILL.md` + YAML frontmatter 的通用格式，可被支持该格式的 agent 运行时（Claude Code、ZCode、Codex 等）自动加载或按名调用。
 
-当前包含十二个 skill：五个个人维护的 skill，以及七个从开源上游同步、可供多个代码 Agent 共用的 skill。
+当前包含十三个 skill：六个个人维护的 skill，以及七个从开源上游同步、可供多个代码 Agent 共用的 skill。
 
 ## 包含的 Skills
 
@@ -15,6 +15,7 @@
 | [`structured-technical-report`](./structured-technical-report/SKILL.md) | 技术报告的结构架构与评审 | 白皮书、架构报告、研究/战略文档的撰写、重构、评审；或“内容都对但读起来不成体系” |
 | [`ppj-report-review`](./ppj-report-review/SKILL.md) | 管理层汇报的逻辑诊断与重构 | 汇报评审、修改汇报逻辑、准备项目汇报、把零散材料整理成决策稿 |
 | [`search-recommendation-planning`](./search-recommendation-planning/SKILL.md) | 搜推领域趋势、现状、目标架构与三年路线规划 | 搜推三年规划、大模型与搜推融合、内部项目匹配度分析、飞书规划重构 |
+| [`ppj-wechat-writing`](./ppj-wechat-writing/SKILL.md) | ppj 的公众号长文写作风格 | 把会议纪要、技术总结、研究笔记写成公众号推文；去 AI 味；按 ppj 风格出稿 |
 
 ### 上游开源（`open-source/` 目录）
 
@@ -210,6 +211,24 @@ So What（价值是否先于挑战出现）、Why This（起点选择是否有�
 
 ---
 
+## 6. ppj-wechat-writing
+
+把会议纪要、技术总结、研究笔记整理成**一篇读起来不像 AI 写的**公众号长文。风格是「一个做技术的团队负责人，把刚想明白的一件事，平静、具体、有边界地讲给同行听」。
+
+核心取舍：参考卡兹克的具体开头、短段落、口语转场和去套话，但不学他的情绪表演、网络黑话、虚构经历和强行升维。ppj 的风格更克制，结尾落在可执行的动作或具体判断上，常用「以上。」平收。
+
+写作要点：
+
+- 从一个真实数字、一次真会或一个具体坑开头，三句内进入主题。
+- 正文不写小标题、bullet、加粗；用口语转场推进，每个观点跟数字、机制或边界。
+- 禁用套话（说白了、本质上、意味着、换句话说等）、破折号、双引号和多余冒号；「不是 A，而是 B」全篇最多一处。
+- 不编第一人称经历；所有数字与口径对得上原始材料。
+- 交付时附 `<!-- 以下为编辑备注，发布前删除 -->` 块，写清事实来源、第一人称补写、合规和版式。
+
+详细流程见 [`ppj-wechat-writing/SKILL.md`](./ppj-wechat-writing/SKILL.md)，风格画像与自检命令见其 `references/`。
+
+---
+
 ## 目录结构
 
 ```
@@ -255,6 +274,12 @@ So What（价值是否先于挑战出现）、Why This（起点选择是否有�
 │       ├── report-and-visual-contract.md
 │       ├── feishu-delivery.md
 │       └── corrections-and-red-flags.md
+├── ppj-wechat-writing/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/
+│       ├── style-profile.md          # 风格画像、与卡兹克的取舍、正反例
+│       └── self-check.md             # 交付前自检与搜索命令
 └── open-source/
     ├── anatomy/
     ├── fact-check/
@@ -267,13 +292,13 @@ So What（价值是否先于挑战出现）、Why This（起点选择是否有�
 
 ## 安装与使用
 
-把需要的 skill 目录复制或软链到你的 agent 运行时的 skills 目录。个人 Skill 位于仓库一级目录，上游 Skill 位于 `open-source/`；安装时将各个 Skill 目录直接放到运行时的 skills 目录，而不是只放 `open-source/` 这一层。例如安装全部 12 个：
+把需要的 skill 目录复制或软链到你的 agent 运行时的 skills 目录。个人 Skill 位于仓库一级目录，上游 Skill 位于 `open-source/`；安装时将各个 Skill 目录直接放到运行时的 skills 目录，而不是只放 `open-source/` 这一层。例如安装全部 13 个：
 
 ```bash
 # 个人级安装（以 ~/.agents/skills 为例）
 git clone https://github.com/pjpan/ppj-skills.git
 mkdir -p ~/.agents/skills
-for skill in wechat-smart-organizer digital-twin-fidelity-auditor structured-technical-report ppj-report-review search-recommendation-planning; do
+for skill in wechat-smart-organizer digital-twin-fidelity-auditor structured-technical-report ppj-report-review search-recommendation-planning ppj-wechat-writing; do
   cp -R "ppj-skills/$skill" ~/.agents/skills/
 done
 for skill in ppj-skills/open-source/*; do
@@ -288,7 +313,7 @@ ln -s "$PWD/ppj-skills/wechat-smart-organizer" ~/.agents/skills/wechat-smart-org
 ln -s "$PWD/ppj-skills/open-source/anatomy" ~/.agents/skills/anatomy
 ```
 
-此前软链到仓库一级目录中七个上游 Skill 的用户，更新后需将软链目标改为 `ppj-skills/open-source/<skill-name>`；五个个人 Skill 的路径不变。
+此前软链到仓库一级目录中七个上游 Skill 的用户，更新后需将软链目标改为 `ppj-skills/open-source/<skill-name>`；六个个人 Skill 的路径不变。
 
 安装后由运行时根据 `SKILL.md` 的 frontmatter `description` 决定是否自动加载，也可以按名显式调用（如 `/wechat-smart-organizer`）。
 
@@ -296,20 +321,20 @@ ln -s "$PWD/ppj-skills/open-source/anatomy" ~/.agents/skills/anatomy
 
 ### 格式说明
 
-以下格式和设计约定适用于五个个人维护的 Skill；七个上游 Skill 保持原项目的格式与用法。
+以下格式和设计约定适用于六个个人维护的 Skill；七个上游 Skill 保持原项目的格式与用法。
 
 - `SKILL.md` 的 frontmatter 只依赖 `name` 和 `description` 两个字段，因此不绑定特定厂商的运行时；`agents/openai.yaml` 是 OpenAI/Codex 侧的接口元数据，缺失不影响其他运行时使用。
 - `references/*.md` 由主文件按需引用，用来把详细评分标准、清单、设计指南与主流程分离，避免 `SKILL.md` 过长。
 
 ## 设计约定
 
-五个个人维护的 skill 共享同一套写作约定：主流程保持精简，只在需要时引导模型读取详细参考文档；概念必须可区分、术语必须一致；论断强度必须匹配证据强度，不把演示效果当作能力证据。
+六个个人维护的 skill 共享同一套写作约定：主流程保持精简，只在需要时引导模型读取详细参考文档；概念必须可区分、术语必须一致；论断强度必须匹配证据强度，不把演示效果当作能力证据。
 
-其中四个主流程型 skill 的 frontmatter 仅使用 `name` 与 `description`（`name` 为必填、全小写连字符格式且与目录名一致）；`wechat-smart-organizer` 保留版本、作者和标签等历史元数据。详细材料放在 `references/` 中，由主文件按需引用。
+其中五个主流程型 skill 的 frontmatter 仅使用 `name` 与 `description`（`name` 为必填、全小写连字符格式且与目录名一致）；`wechat-smart-organizer` 保留版本、作者和标签等历史元数据。详细材料放在 `references/` 中，由主文件按需引用。
 
 ## License
 
-五个个人维护的 Skill 暂未附带许可证；七个上游 Skill 的许可证见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
+六个个人维护的 Skill 暂未附带许可证；七个上游 Skill 的许可证见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
 
 <!-- PPJ-WORKFLOWS-V1 -->
 

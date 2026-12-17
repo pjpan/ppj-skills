@@ -1,0 +1,4 @@
+interface:
+  display_name: "ppj公众号写作"
+  short_description: "按 ppj 的克制、具体、有边界的风格，把技术材料写成公众号长文"
+  default_prompt: "请使用 $ppj-wechat-writing 把这份材料写成一篇没有 AI 味的公众号推文。"
